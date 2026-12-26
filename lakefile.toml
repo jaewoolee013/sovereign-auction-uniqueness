@@ -1,0 +1,21 @@
+name = "OR02"
+version = "1.0.0"
+defaultTargets = ["OR01", "OR02"]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+maxHeartbeats = 400000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "OR01"
+roots = ["OR01", "OR01Arum", "OR01Checks", "OR01Continuum", "OR01Contraction", "OR01Defs", "OR01Family", "OR01Feasible", "OR01Four", "OR01Gauss", "OR01General", "OR01Main", "OR01Noise", "OR01Pair", "OR01Ratio", "OR01Sharp", "OR01Softmax", "OR01Three", "OR01Threshold", "OR01Two"]
+
+[[lean_lib]]
+name = "OR02"
+roots = ["OR02", "OR02Audit", "OR02Book", "OR02Bridge", "OR02Chain", "OR02Character", "OR02Classification", "OR02Dynamic", "OR02Endogenous", "OR02Exist", "OR02Grid", "OR02GridDesign", "OR02GridMult", "OR02GridThm", "OR02GridTools", "OR02Gumbel", "OR02GumbelMean", "OR02Horizon", "OR02Interaction", "OR02Ladder", "OR02Law", "OR02Levels", "OR02Logit", "OR02Long", "OR02LongCrra", "OR02LongTools", "OR02Mixed", "OR02Noise", "OR02Odd", "OR02OddOrder", "OR02Order", "OR02Pair", "OR02Parity", "OR02Perpetual", "OR02Pool", "OR02Private", "OR02Reentry", "OR02Response", "OR02Rough", "OR02Scale", "OR02Smooth", "OR02SmoothSource", "OR02SmoothTools", "OR02Source", "OR02Static", "OR02Threshold", "OR02TwoPeriod", "OR02Types", "OR02TypesChecks", "OR02Wide", "OR02Yellott", "Witness", "Typed"]
