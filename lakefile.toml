@@ -1,6 +1,6 @@
 name = "OR02"
 version = "1.0.0"
-defaultTargets = ["OR01", "OR02"]
+defaultTargets = ["OR01", "OR02", "OR03"]
 allowNonModules = true
 
 [leanOptions]
@@ -19,3 +19,7 @@ roots = ["OR01", "OR01Arum", "OR01Checks", "OR01Continuum", "OR01Contraction", "
 [[lean_lib]]
 name = "OR02"
 roots = ["OR02", "OR02Audit", "OR02Book", "OR02Bridge", "OR02Chain", "OR02Character", "OR02Classification", "OR02Dynamic", "OR02Endogenous", "OR02Exist", "OR02Grid", "OR02GridDesign", "OR02GridMult", "OR02GridThm", "OR02GridTools", "OR02Gumbel", "OR02GumbelMean", "OR02Horizon", "OR02Interaction", "OR02Ladder", "OR02Law", "OR02Levels", "OR02Logit", "OR02Long", "OR02LongCrra", "OR02LongTools", "OR02Mixed", "OR02Noise", "OR02Odd", "OR02OddOrder", "OR02Order", "OR02Pair", "OR02Parity", "OR02Perpetual", "OR02Pool", "OR02Private", "OR02Reentry", "OR02Response", "OR02Rough", "OR02Scale", "OR02Smooth", "OR02SmoothSource", "OR02SmoothTools", "OR02Source", "OR02Static", "OR02Threshold", "OR02TwoPeriod", "OR02Types", "OR02TypesChecks", "OR02Wide", "OR02Yellott", "Witness", "Typed"]
+
+[[lean_lib]]
+name = "OR03"
+roots = ["OR03Aligned", "OR03Audit", "OR03Combined", "OR03Compare", "OR03Count", "OR03ExtraDefs", "OR03ExtraGrid", "OR03ExtraGridOpt", "OR03ExtraGridPrice", "OR03ExtraLimit", "OR03ExtraLimitBellman", "OR03ExtraLimitCash", "OR03ExtraLimitPrice", "OR03ExtraPrice", "OR03ExtraRoot", "OR03Five", "OR03FloorDefs", "OR03FloorLaw", "OR03Grid", "OR03GridCollapse", "OR03GridFull", "OR03GridFullDefs", "OR03GridFullOpt", "OR03GridFullPrice", "OR03GridGumbel", "OR03GridSelect", "OR03Limit", "OR03LimitBellman", "OR03LimitCash", "OR03LimitCommon", "OR03LimitExpect", "OR03LimitFull", "OR03LimitLaw", "OR03LimitMesh", "OR03LimitPolicy", "OR03LimitPrice", "OR03LimitQuote", "OR03LimitRevenue", "OR03LimitSync", "OR03LimitTail", "OR03Main", "OR03Menu", "OR03Observed", "OR03Odds", "OR03Post", "OR03Raw", "OR03Receipts", "OR03Roots", "OR03Scalar", "OR03Spec", "OR03Three", "OR03ThreeGrid", "OR03Timing", "OR03TimingAfter", "OR03TimingBefore", "OR03TimingBounds", "OR03TimingCore", "OR03TimingDefs", "OR03TimingFixed", "OR03TimingProb", "OR03TimingStrict", "ProofCheck"]

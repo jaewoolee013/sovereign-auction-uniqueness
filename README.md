@@ -1,42 +1,78 @@
 # Uniqueness and multiplicity in pay-as-bid sovereign debt auctions
 
-**Jaewoo Lee · Lean 4 research note · 26 December 2026**
+**Jaewoo Lee · Lean 4 research note · v0.2.0 · 27 December 2026**
 
-A low level of risk aversion alone need not deliver a unique auction outcome. In a finite model with at least three debt choices, the distribution of the shocks governing issuance matters. The motivating question comes from [Alves Monteiro and Fourakis, February 2025, §4.2](https://sfourakis.github.io/Discriminatory_Price_Auctions_and_Self_Fulfilling_Crises.pdf#page=14). The distinction between the broad question and the paper's additional probability-ratio hypothesis is essential.
+In one economy the government issues the same distribution of debt in three equilibria, yet receives very different amounts of cash. In each auction a lender pays the price it bids. A lower-ranked bid is accepted only when the government borrows enough. Repayment risk conditional on that event determines the price of each unit.
 
-## The order of the quantifiers
+[Mathematical note and proof](PROOF.md) · [Map from economic assumptions to Lean declarations](PROOF.md#9-from-assumptions-to-declarations) · [Reproduction](#reproduction)
 
-Fix the number of debt levels. The additive shocks are independent draws from one atomless distribution with full support on the real line. In the fixed-continuation model, assume positive consumption throughout the price box. For every admissible economy, ask whether there is some positive bound on relative risk aversion below which the equilibrium price and choice probabilities are unique. The bound can depend on that economy and the interval includes zero.
+## One economy across debt grids
 
-Under the hypotheses in [OR02Static.lean](OR02Static.lean), this universal property holds exactly for a location and positive scale family of Gumbel laws. These laws yield logit choice. When the property fails there is a counterexample economy. Other economies with the same shock law can still have unique outcomes.
+The government can issue any face value from 0 to 10. The same random preference function, restricted to each finite grid, generates at least three stationary Markov equilibria on **every** grid with endpoints 0 and 10 and maximum gap at most 0.05. Three equilibria also exist on the full interval. The model has linear utility, two equally likely public states drawn independently each period, one-period bonds and permanent exclusion after default. The government decides whether to repay before it learns its issuance preference.
 
-## What changes when the government decides whether to repay?
+The table gives the continuous model's outcomes conditional on an auction opening today. The default probability refers to the next period.
 
-[OR02TwoPeriod.lean](OR02TwoPeriod.lean) specifies terminal income and consumption after default. The government's optimal repayment choice determines the payoff to lenders. [OR02Classification.lean](OR02Classification.lean) gives the corresponding characterization for regular two-period economies. Its uniqueness statement compares equilibrium outcomes. The Gumbel existence result is separate. The construction in the restricted class uses a government discount factor strictly below the lender discount factor.
+| Equilibrium | Expected face value | Expected proceeds | Default probability |
+|---|---:|---:|---:|
+| H | 7.50 | 6.00 | 0% |
+| L | 7.50 | 3.64 | 30% |
+| T | 7.50 | ≈ 0.85476 | ≈ 68.88% |
 
-For any nondegenerate Gaussian shock law and any number of levels from three on, [Witness.lean](Witness.lean) supplies an economy with three distinct prices at a common positive traded quantity. Each relevant outcome has positive probability. The example works throughout a small interval of risk aversion. Its conclusion is stronger than a difference in quotes on unused bids. [Typed.lean](Typed.lean) treats a second family of shocks.
+All three bid schedules differ at every positive rank. H and L use strictly positive prices throughout. **T allows sales at zero** on a terminal interval. The three schedules are strictly positive on the first unit. The exact expressions are in [section 4](PROOF.md#4-three-continuous-outcomes).
 
-## Dynamic scope
+- [OR03Three.lean](OR03Three.lean) proves existence and convergence for selected equilibria as the maximum gap vanishes. [OR03Receipts.lean](OR03Receipts.lean) controls the error in actual proceeds for T.
+- [OR03Aligned.lean](OR03Aligned.lean) and [OR03Five.lean](OR03Five.lean) show how two branches can approach the same limit and give at least five distinct outcomes on one grid of 206 points. The results leave open the exact count on arbitrary grids.
+- With a fresh uncentered independent Gumbel shock at every grid point, adding choices raises the expected value of repayment. Under a uniform bound on the loss from repaying, sufficiently large menus force strict repayment and determine values, issue probabilities and prices on active units. [OR03Main.lean](OR03Main.lean) applies this result to the same fundamentals with the changed shock specification. Cell-weighted shocks are a separate question.
 
-[OR02GridThm.lean](OR02GridThm.lean) constructs multiplicity on each strictly increasing finite debt grid starting at zero with at least two levels. The economy can change with the grid. Here the default decision precedes observation of the issuance shock. This result leaves open the general infinite-horizon question under alternative information timing and the behavior of one fixed economy along a sequence of grids.
+## When does the government observe the shocks?
 
-Start with [OR01Defs.lean](OR01Defs.lean) and [OR02Book.lean](OR02Book.lean) for the definitions. [OR02.lean](OR02.lean) lists formal results and [ProofCheck.lean](ProofCheck.lean) selects six checks. This edition focuses on the formal results and omits numerical experiments.
+A second economy offers two quantities, zero and one positive debt level. Default can be chosen before or after observing two independent Gumbel shocks. For every positive inverse scale, the construction fixes a common debt level and a positive interval of relative risk aversion starting at zero. All other primitives stay fixed across the two timings.
 
+| Default decision | Attainable transaction prices |
+|---|---|
+| Before the shocks, with a pure decision rule | Exactly 0.4 and 0.8 |
+| After observing the shocks | At least one in each of (0.3, 0.5), (0.5, 0.7) and (0.7, 0.8) |
+
+[OR03Observed.lean](OR03Observed.lean) gives actual trades, strict choices almost surely and issue probabilities conditional on repayment. [OR03Count.lean](OR03Count.lean) proves the upper bound for pure decisions before observation. The number of equilibria after observation may exceed three.
+
+## Relation to the earlier results
+
+[Alves Monteiro and Fourakis, February 2025, §4.2](https://sfourakis.github.io/Discriminatory_Price_Auctions_and_Self_Fulfilling_Crises.pdf#page=14) motivates the question with fixed continuation values. The dynamic examples here solve for continuation values separately in each equilibrium. They are compatible with conditional uniqueness. The paper's additional probability-ratio assumption matters when comparing the static results. The model conventions above specify the scope of the timing comparison.
+
+This edition retains the Lean sources of v0.1.0. The earlier [finite-grid construction](OR02GridThm.lean) allowed the economy to change with the grid. [OR01Defs.lean](OR01Defs.lean) and [OR02Book.lean](OR02Book.lean) give the basic definitions.
+
+For a fixed number of debt levels of at least three, take independent draws from a common atomless law with full support on the real line. Assume consumption is positive throughout the price box. With fixed continuation values, ask whether **every admissible economy** has a positive bound on relative risk aversion below which the equilibrium price and choice probabilities are unique. The bound may depend on the economy and the interval includes zero. [OR02Static.lean](OR02Static.lean) shows that this property holds exactly for Gumbel laws with a location and positive scale. Other shock laws can still give uniqueness in particular economies.
+
+[OR02TwoPeriod.lean](OR02TwoPeriod.lean) lets optimal repayment determine lenders' payoffs. [OR02Classification.lean](OR02Classification.lean) characterizes uniqueness for regular two-period economies, with existence treated separately. The restricted construction uses a government discount factor below the lenders' discount factor. For every nondegenerate Gaussian shock law, [Witness.lean](Witness.lean) supplies three prices at a common positive traded quantity for a small interval of risk aversion. [Typed.lean](Typed.lean) treats another family of shocks.
 
 ## Reproduction
 
-This source snapshot contains a short account and the Lean formalization. Use a clean copy with Git and elan, the Lean toolchain specified in `lean-toolchain` and the Mathlib revision pinned in `lake-manifest.json`. The first run needs network access and sufficient memory and disk for Mathlib. From this directory, run each step in order and stop on error.
+Start in a clean extraction of the source package or a clean checkout. Install Git and elan. Use Lean 4.37.0 as specified by [lean-toolchain](lean-toolchain) and the nine Git revisions in [lake-manifest.json](lake-manifest.json). The first run needs network access and sufficient disk space and memory for Mathlib. The cache step can be omitted if the pinned dependencies are already built. On Linux, use `sha256sum -c SHA256SUMS.txt` in place of the first command.
 
 ```sh
+set -e
 shasum -a 256 -c SHA256SUMS.txt
 lean --version
+export LEAN_NUM_THREADS=2
 lake exe cache get
-LEAN_NUM_THREADS=2 lake build OR01 OR02
-lake env lean ProofCheck.lean
+lake build OR01 OR02 OR03
+lake env lean checks/All.lean
+lake env lean checks/Print.lean
 ```
 
-Linux users can replace `shasum -a 256` with `sha256sum`. The cache step is optional. The last command prints the axioms of selected results. Check each line against the allowed set `propext`, `Classical.choice`, `Quot.sound`. The individual theorem statements and definitions specify the scope of the formal results. A build cannot establish the match to a reference paper, empirical validity or originality.
+[All.lean](checks/All.lean) checks that all 135 project modules are loaded, rejects local axiom declarations and rejects dependencies on axioms outside `propext`, `Classical.choice` and `Quot.sound`. [Print.lean](checks/Print.lean) prints dependencies for 80 selected declarations, including the six earlier checks in [ProofCheck.lean](ProofCheck.lean). The counts include earlier results. The build uses the pinned Mathlib dependencies. Formal verification covers the Lean statements. Interpretation of the model and its correspondence to the motivating paper require separate judgment.
+
+The optional diagnostics below use Python 3.9 or later with the standard library. Run with assertions enabled. Four scripts use exact rational checks on selected grids. The timing example is a floating-point diagnostic for the alternative debt level 24 divided by the inverse scale. The formal timing theorem uses 1 plus 1,000 times the expected sum of absolute shocks. The two parameter choices serve distinct purposes.
+
+```sh
+set -e
+python3 checks/single_cutoff.py
+python3 checks/two_cutoffs.py
+python3 checks/grid_ties.py
+python3 checks/five_outcomes.py
+python3 checks/timing_example.py
+```
 
 ## Provenance
 
-Claude developed the underlying formal proofs. GPT checked the results, added the two price-witness modules and prepared this source note. The snapshot contains research materials released for inspection. It makes no claim of peer review, journal acceptance or priority.
+Jaewoo Lee directed the project. Claude developed the underlying formal proofs in v0.1.0. GPT checked those results, added the two price-witness modules and prepared the earlier source note. GPT agents developed the fixed-economy and information-timing extensions, their Lean proofs, the numerical checks and the accompanying exposition. This is a research draft for inspection. It makes no claim of peer review, journal acceptance, empirical validation or priority.
